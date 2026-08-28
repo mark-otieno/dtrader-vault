@@ -1,0 +1,70 @@
+{
+    "brand_name": "Vault Traders Hub",
+    "brand_logo": "brand/platform-logo.svg",
+    "brand_logo_dark": "brand/platform-logo.svg",
+    "brand_domain": "vaulttradershub.pro",
+    "brand_hostname": {
+        "staging": "staging.vaulttradershub.pro",
+        "production": "vaulttradershub.pro"
+    },
+    "platform": {
+        "name": "Vault Traders Hub",
+        "description": "Vault Traders Hub is a secure, high-performance derivatives trading platform for options, multipliers, and accumulators.",
+        "logo": "brand/platform-logo.svg",
+        "home_url": "https://vaulttradershub.pro/dashboard",
+        "help_centre_url": "https://vaulttradershub.pro/help-centre"
+    },
+    "signup_url": {
+        "production": "https://vaulttradershub.pro/signup",
+        "staging": "https://staging.vaulttradershub.pro/signup"
+    },
+    "deposit_url": {
+        "staging": "https://staging.vaulttradershub.pro/transfer",
+        "production": "https://vaulttradershub.pro/transfer"
+    },
+    "auth": {
+        "staging": "https://staging-auth.deriv.com",
+        "production": "https://auth.deriv.com",
+        "oauth_scopes": ["trade", "account_manage"],
+        "oauth_redirect_uri_staging": "https://staging.vaulttradershub.pro",
+        "oauth_redirect_uri_production": "https://vaulttradershub.pro",
+        "oauth_app_id": ""
+    },
+    "derivws": {
+        "staging": "https://staging-api.derivws.com",
+        "production": "https://api.derivws.com"
+    },
+    "api_core": {
+        "staging": "staging-api-core.deriv.com",
+        "production": "api-core.deriv.com"
+    },
+    "api": {
+        "staging": "staging-api.deriv.com",
+        "production": "api.deriv.com"
+    },
+    "app_id": {
+        "staging": 16929,
+        "production": 16929
+    },
+    "colors": {
+        "primary": "#118e1c",
+        "secondary": "#85acb0",
+        "tertiary": "#ff6b35",
+        "success": "#4bb4b3",
+        "danger": "#ec3f3f",
+        "warning": "#ffad3a",
+        "info": "#2196f3",
+        "neutral": "#999999",
+        "black": "#181c25",
+        "white": "#ffffff"
+    },
+    "color_variants": {
+        "auto_generate": true,
+        "lighten_percentage": 10,
+        "darken_percentage": 10
+    },
+    "features": {
+        "dark_mode": true,
+        "language_switcher": false
+    }
+}
