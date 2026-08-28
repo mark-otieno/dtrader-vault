@@ -1,4 +1,4 @@
-{
+{\n    "sourceType": "unambiguous",
     "env": {
         "test": {
             "presets": [
@@ -39,3 +39,4 @@
         "@babel/plugin-transform-nullish-coalescing-operator"
     ]
 }
+
