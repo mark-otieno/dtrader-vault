@@ -1,5 +1,5 @@
 const DerivAPIBasic = require('@deriv/deriv-api/dist/DerivAPIBasic');
-const { getAccountType, cloneObject, State, getApiV4BaseUrl } = require('@deriv/shared');
+const { getAccountType, cloneObject, State, getApiV4BaseUrl, getAppId } = require('@deriv/shared');
 const SocketCache = require('./socket_cache');
 const APIMiddleware = require('./api_middleware');
 
@@ -23,7 +23,8 @@ const BinarySocketBase = (() => {
     // Evaluated lazily (not at module load time) so window.location is available.
     const getPublicWSUrl = () => {
         const base = getApiV4BaseUrl(); // e.g. "https://api.derivws.com"
-        return `${base.replace(/^https?:\/\//, 'wss://')}/trading/v1/options/ws/public`;
+        const appId = getAppId();
+        return `${base.replace(/^https?:\/\//, 'wss://')}/trading/v1/options/ws/public?app_id=${appId}`;
     };
     let configured_ws_url = null;
 

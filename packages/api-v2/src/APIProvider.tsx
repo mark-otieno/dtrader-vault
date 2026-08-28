@@ -1,6 +1,6 @@
 import React, { createContext, PropsWithChildren, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
-import { getSocketURL } from '@deriv/shared';
+import { getSocketURL, getAppId, getApiV4BaseUrl } from '@deriv/shared';
 import { getInitialLanguage } from '@deriv-com/translations';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -33,13 +33,12 @@ type APIContextData = {
     createNewWSConnection: () => void;
 };
 
-const V4_PUBLIC_WS = 'wss://api.derivws.com/trading/v1/options/ws/public';
-
-/**
- * Returns the WebSocket URL.
- * Uses the provided authenticated OTP URL when available; falls back to the v4 public endpoint.
- */
-const getWebSocketURL = (ws_url?: string) => ws_url ?? V4_PUBLIC_WS;
+const getWebSocketURL = (ws_url?: string) => {
+    if (ws_url) return ws_url;
+    const base = getApiV4BaseUrl();
+    const appId = getAppId();
+    return `${base.replace(/^https?:\/\//, 'wss://')}/trading/v1/options/ws/public?app_id=${appId}`;
+};
 
 const APIContext = createContext<APIContextData | null>(null);
 
